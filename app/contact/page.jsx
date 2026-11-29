@@ -1,7 +1,8 @@
 "use client";
 // app/contact/page.jsx  ->  the CONTACT page (address: /contact)
 // Left: email (with Copy button) and social cards. Right: message form.
-// The form opens the visitor's email app addressed to site.email.
+// The form sends the message straight from the website (through the free FormSubmit
+// service) to site.email. Nothing opens on the visitor's device.
 // Email and links are set in lib/data.js.
 import { useState } from "react";
 import { site } from "@/lib/data";
@@ -15,15 +16,38 @@ const links = [
 ];
 
 export default function Contact() {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
   const [copied, setCopied] = useState(false);
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    const f = new FormData(e.target);
-    const body = `${f.get("message")}\n\nFrom: ${f.get("name")} (${f.get("email")})`;
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent("Hello from " + f.get("name"))}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    const form = e.target;
+    const f = new FormData(form);
+    setStatus("sending");
+    try {
+      const res = await fetch(site.formEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: f.get("name"),
+          email: f.get("email"),
+          message: f.get("message"),
+          _honey: f.get("_honey"), // hidden spam trap; real visitors leave it empty
+          _replyto: f.get("email"),
+          _subject: `Portfolio message from ${f.get("name")}`,
+          _template: "table",
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && (data.success === true || data.success === "true")) {
+        setStatus("sent");
+        form.reset();
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
   };
   const copy = async () => {
     try { await navigator.clipboard.writeText(site.email); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch {}
@@ -56,8 +80,18 @@ export default function Contact() {
           <label>Name<input name="name" placeholder="Your name" required /></label>
           <label>Email<input name="email" type="email" placeholder="you@example.com" required /></label>
           <label>Message<textarea name="message" rows={6} placeholder="How can I help?" required /></label>
-          <button className="btn primary" type="submit">Send message</button>
-          <small className="note">{sent ? "Your email app should open now." : "This opens your email app with the message filled in."}</small>
+          <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
+          <button className="btn primary" type="submit" disabled={status === "sending"}>
+            {status === "sending" ? "Sending..." : "Send message"}
+          </button>
+          {status === "sent" && <small className="note ok" role="status">Thank you! Your message was sent. I will get back to you soon.</small>}
+          {status === "error" && (
+            <small className="note bad" role="alert">
+              Sorry, the message could not be sent. Please try again, or email me at{" "}
+              <a href={`mailto:${site.email}`}>{site.email}</a>.
+            </small>
+          )}
+          {(status === "idle" || status === "sending") && <small className="note">Your message is sent directly from this website.</small>}
         </form>
       </div>
     </section>

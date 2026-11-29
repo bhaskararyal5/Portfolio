@@ -135,6 +135,8 @@ article.hero p,article.hero li{font-size:16px}
 .cform input,.cform textarea{font-weight:400;font-size:15px;transition:border-color .2s,box-shadow .2s}
 .cform input:focus,.cform textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
 .cform textarea{resize:vertical}.cform .note{color:var(--muted)}
+.cform .note.ok{color:#1f9d55;font-weight:600}.cform .note.bad{color:#d64545}.cform .note a{color:var(--accent)}
+.cform button[disabled]{opacity:.65;cursor:progress;transform:none}
 /* end contact */
 form{display:grid;gap:12px;max-width:520px}
 input,textarea{font:inherit;width:100%;padding:12px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}

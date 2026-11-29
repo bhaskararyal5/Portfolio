@@ -61,6 +61,12 @@ Needs Node.js 18.18 or newer.
 - **Make the project preview longer:** `PREVIEW_SECONDS` in `components/ProjectCard.jsx`.
 - **Add a menu item:** the `links` list in `components/Header.jsx`, plus a new folder in `app/` with a `page.jsx`.
 
+## Contact form
+It sends messages straight from the website using the free FormSubmit service
+(`site.formEndpoint` in `lib/data.js`). The FIRST time anyone submits it, FormSubmit
+emails an activation link to your address; click it once (check spam). After that,
+every message arrives in your inbox. Messages are not stored on the site.
+
 ## Putting it online (Render Static Site)
 `next.config.js` is already set to static export, so `npm run build` makes a
 plain website in the `out` folder.
