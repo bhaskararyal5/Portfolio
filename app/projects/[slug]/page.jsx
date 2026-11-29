@@ -16,11 +16,13 @@ export default async function Project({ params }) {
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug);
   if (!p) notFound();
+  const next = projects[(projects.indexOf(p) + 1) % projects.length];
   return (
     <article className="hero">
       <Link href="/projects" className="btn">Back to all projects</Link>
       <p style={{ marginTop: 32 }}>{p.kind}</p>
       <h1 style={{ fontSize: "clamp(26px,4.4vw,40px)" }}>{p.title}</h1>
+      <ul className="ptags big">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
       <p className="lead">{p.intro}</p>
       {p.video
         ? <ProjectVideo src={p.video} poster={p.image} />
@@ -37,6 +39,12 @@ export default async function Project({ params }) {
       <div className="row">
         {p.demo && <a className="btn primary" href={p.demo} target="_blank" rel="noopener noreferrer">Try the live demo ↗</a>}
         <a className={`btn${p.demo ? "" : " primary"}`} href={p.repo} target="_blank" rel="noopener noreferrer">{p.repoLabel || "View on GitHub"} ↗</a></div>
+      {next.slug !== p.slug && (
+        <Link href={`/projects/${next.slug}`} className="nextProj panel">
+          <small>Next project</small>
+          <b>{next.title} →</b>
+        </Link>
+      )}
     </article>
   );
 }

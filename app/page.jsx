@@ -28,7 +28,10 @@ export default function Home() {
         <SkillCards />
       </section>
       <section style={{ marginTop: 70 }}>
-        <h2>Featured projects</h2>
+        <div className="secHead">
+          <h2>Featured projects</h2>
+          <Link href="/projects" className="more">View all projects →</Link>
+        </div>
         <div className="cards">{projects.filter((p) => p.featured).map((p) => <ProjectCard key={p.slug} p={p} />)}</div>
       </section>
     </>

@@ -37,7 +37,8 @@ Needs Node.js 18.18 or newer.
 | `components/Footer.jsx` | Four-column footer. |
 | `components/Typing.jsx` | Typing headline animation. |
 | `components/Avatar.jsx` | Round photo on the home page. |
-| `components/ProjectCard.jsx` | Project card with hover/touch video preview. |
+| `components/ProjectCard.jsx` | Project card: video preview, tags, demo/GitHub buttons. |
+| `components/ProjectsExplorer.jsx` | Filter buttons + grid on the Projects page. |
 | `components/ProjectVideo.jsx` | Video player on a project page. |
 | `components/SkillCards.jsx` | Compact skill cards on the home page. |
 | `components/SkillsExplorer.jsx` | Clickable skills panel on the Skills page. |

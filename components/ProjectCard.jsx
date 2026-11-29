@@ -1,12 +1,14 @@
 "use client";
 // components/ProjectCard.jsx
-// One project card (used on Home and Projects). If the project has a
-// video, hovering or touching the card plays the first few seconds.
-// Change PREVIEW_SECONDS below to make the preview longer or shorter.
+// One project card (used on Home and Projects). The whole card opens the
+// case study; the Live demo / GitHub buttons sit on top of it.
+// If the project has a video, hovering or touching the card plays the first
+// few seconds. Change PREVIEW_SECONDS to make the preview longer or shorter.
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { GitHub } from "@/components/icons";
 
-const PREVIEW_SECONDS = 3; // only the first few seconds loop in the card
+const PREVIEW_SECONDS = 3;
 
 export default function ProjectCard({ p }) {
   const ref = useRef(null);
@@ -24,9 +26,10 @@ export default function ProjectCard({ p }) {
     v.currentTime = 0;
     setPlaying(false);
   };
+  const isGit = p.repo.includes("github.com");
 
   return (
-    <Link href={`/projects/${p.slug}`} className="pcard" onPointerEnter={start} onPointerLeave={stop} onPointerCancel={stop}>
+    <article className="pcard" onPointerEnter={start} onPointerLeave={stop} onPointerCancel={stop}>
       <div className="media">
         {p.video ? (
           <>
@@ -40,12 +43,22 @@ export default function ProjectCard({ p }) {
         ) : (
           <img src={p.image} alt={`${p.title} cover`} loading="lazy" />
         )}
+        <span className="catBadge">{p.category}</span>
       </div>
       <div className="pbody">
-        <h3>{p.title}</h3>
+        <h3><Link href={`/projects/${p.slug}`} className="pstretch">{p.title}</Link></h3>
         <p>{p.summary}</p>
-        <span className="more">View case study →</span>
+        <ul className="ptags">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+        <div className="pfoot">
+          <span className="more">View case study →</span>
+          <span className="pact">
+            {p.demo && <a href={p.demo} target="_blank" rel="noopener noreferrer">Live demo ↗</a>}
+            <a href={p.repo} target="_blank" rel="noopener noreferrer" aria-label={isGit ? "GitHub repository" : "Circuit reference"}>
+              {isGit ? <GitHub /> : "Reference ↗"}
+            </a>
+          </span>
+        </div>
       </div>
-    </Link>
+    </article>
   );
 }
