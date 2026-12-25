@@ -32,7 +32,7 @@ export default function Home() {
           <h2>Featured projects</h2>
           <Link href="/projects" className="more">View all projects →</Link>
         </div>
-        <div className="cards">{projects.filter((p) => p.featured).map((p) => <ProjectCard key={p.slug} p={p} />)}</div>
+        <div className="cards two">{projects.filter((p) => p.featured).map((p) => <ProjectCard key={p.slug} p={p} />)}</div>
       </section>
     </>
   );

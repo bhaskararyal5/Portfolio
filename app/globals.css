@@ -48,6 +48,7 @@ li,p{color:var(--muted)}li{margin-bottom:6px}
 .pfilters button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .pfilters button.on span{background:rgba(255,255,255,.25);color:inherit}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px;animation:panelIn .35s ease both}
+.cards.two{grid-template-columns:repeat(2,1fr)}
 .pcard{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
 .pcard:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 16px 40px color-mix(in srgb,var(--accent) 18%,transparent)}
 .pcard .media{position:relative;aspect-ratio:1898/1052;background:#0b1220;overflow:hidden}
@@ -213,6 +214,7 @@ header{background:color-mix(in srgb,var(--bg) 30%,transparent);backdrop-filter:b
 /* Responsive */
 @media(max-width:900px){.foot{grid-template-columns:1fr 1fr;gap:34px}}
 @media(max-width:760px){
+ .cards.two{grid-template-columns:1fr}
  .heroGrid{grid-template-columns:1fr;gap:28px}.heroGrid .avatar{order:-1;width:150px}
  .hero{padding:5vh 0 4vh}h1,.heroGrid h1{font-size:28px}
  header .wrap{height:auto;padding-top:10px;padding-bottom:10px;flex-wrap:wrap;gap:8px}
