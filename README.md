@@ -45,6 +45,7 @@ Needs Node.js 18.18 or newer.
 | `components/ScrollReveal.jsx` | Fade-in-on-scroll effect. |
 | `components/NeuralBackground.jsx` | Animated network background. |
 | `components/icons.jsx` | Social and email icons. |
+| `app/icon.png`, `app/apple-icon.png`, `app/favicon.ico` | The "BA" logo shown in the browser tab and on phone home screens. Replace these files to change it. |
 | `public/profile.jpg` | Your photo (home and About). |
 | `public/projects/` | Project videos, preview pictures and the circuit picture. |
 | `package.json` | Project name and the libraries it needs (Next.js, React). |
