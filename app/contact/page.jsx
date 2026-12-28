@@ -24,27 +24,41 @@ export default function Contact() {
     const form = e.target;
     const f = new FormData(form);
     setStatus("sending");
+    const name = f.get("name"), email = f.get("email"), message = f.get("message");
     try {
-      const res = await fetch(site.formEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name: f.get("name"),
-          email: f.get("email"),
-          message: f.get("message"),
-          _honey: f.get("_honey"), // hidden spam trap; real visitors leave it empty
-          _replyto: f.get("email"),
-          _subject: `Portfolio message from ${f.get("name")}`,
-          _template: "table",
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok && (data.success === true || data.success === "true")) {
-        setStatus("sent");
-        form.reset();
+      let ok = false;
+      if (site.web3formsKey) {
+        // Web3Forms: no activation step, delivers straight to the email you registered the key with
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: site.web3formsKey,
+            subject: `Portfolio message from ${name}`,
+            from_name: "Portfolio website",
+            name, email, message,
+            botcheck: f.get("_honey") ? true : false, // hidden spam trap
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        ok = res.ok && data.success === true;
       } else {
-        setStatus("error");
+        // FormSubmit: needs a one-time activation email click after the first message
+        const res = await fetch(site.formEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            name, email, message,
+            _honey: f.get("_honey"),
+            _replyto: email,
+            _subject: `Portfolio message from ${name}`,
+            _template: "table",
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        ok = res.ok && (data.success === true || data.success === "true");
       }
+      if (ok) { setStatus("sent"); form.reset(); } else { setStatus("error"); }
     } catch {
       setStatus("error");
     }

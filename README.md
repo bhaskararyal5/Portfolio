@@ -63,10 +63,14 @@ Needs Node.js 18.18 or newer.
 - **Add a menu item:** the `links` list in `components/Header.jsx`, plus a new folder in `app/` with a `page.jsx`.
 
 ## Contact form
-It sends messages straight from the website using the free FormSubmit service
-(`site.formEndpoint` in `lib/data.js`). The FIRST time anyone submits it, FormSubmit
-emails an activation link to your address; click it once (check spam). After that,
-every message arrives in your inbox. Messages are not stored on the site.
+It sends messages straight from the website to your inbox; nothing opens on the visitor's device.
+Two services are supported (both free). The site uses Web3Forms when `web3formsKey` is set in
+`lib/data.js`, otherwise FormSubmit.
+- **Web3Forms (recommended):** go to web3forms.com, type aryalbhaskar5@gmail.com, copy the access key
+  that is emailed to you, and paste it into `web3formsKey` in `lib/data.js`. No activation step.
+- **FormSubmit (default):** the FIRST message triggers an activation email; click the link once
+  (check spam). After that, every message arrives in your inbox.
+Always send yourself a test message after you deploy.
 
 ## Putting it online (Render Static Site)
 `next.config.js` is already set to static export, so `npm run build` makes a
